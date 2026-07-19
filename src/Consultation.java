@@ -35,5 +35,6 @@ public class Consultation {
 
     public void changeTime(LocalTime time) {
         this.time = time;
+        dateTime = LocalDateTime.of(date, time);
     }
 }

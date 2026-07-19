@@ -15,7 +15,7 @@ public class Service {
     public Service(Scanner input) {
         this.input = input;
     }
-
+    
     public void loadTestConsultations() {
 
         consultationList.add(
@@ -83,14 +83,17 @@ public class Service {
     public void searchConsultation () {
         System.out.println("Nome do paciente:");
         String name = input.nextLine();
+        boolean found = false;
 
         for (Consultation consultation : consultationList) {
             if (consultation.getName().equals(name)) {
-
-
+                found = true;
                 System.out.println("Dia da Consulta: " + consultation.getDate().format(DateTimeFormats.dateFormatter));
                 System.out.println("Hora da Consulta: " + consultation.getTime().format(DateTimeFormats.timeFormatter));
             }
+        }
+        if (!found) {
+            System.out.println("Usuário não encontrado");
         }
 
     } //Procura consulta pelo nome do paciente
@@ -134,12 +137,12 @@ public class Service {
             if (consultation.getDateTime().isAfter(now)) {
                 System.out.println("\nPaciente: "+ consultation.getName());
                 System.out.println("Data: "+consultation.getDate().format(DateTimeFormats.dateFormatter));
-                System.out.println("Horário: "+consultation.getTime().format(DateTimeFormats.timeFormatter));
+                System.out.println("Horário: "+consultation.getTime().format(DateTimeFormats.timeFormatter)+" - "+ consultation.getTime().plusHours(1).format(DateTimeFormats.timeFormatter));
             }
         }
     } //Proximas consultas em ordem
 
-    public  void deleteConsultation() {
+    public void deleteConsultation() {
         System.out.println("Nome do paciente:");
         String name = input.nextLine();
 

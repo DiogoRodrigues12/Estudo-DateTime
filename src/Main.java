@@ -7,8 +7,9 @@ public class Main {
         Menu menu = new Menu();
         Service  service = new Service(input);
         service.loadTestConsultations();
+        boolean running = true;
 
-        while (true) {
+        while (running) {
             int option = menu.getMenu(input);
 
             switch (option) {
@@ -35,6 +36,10 @@ public class Main {
                 }
                 case 6:{
                     service.deleteConsultation();
+                    break;
+                }
+                case 7:{
+                    running = false;
                     break;
                 }
             }
